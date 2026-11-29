@@ -20,9 +20,9 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
         </button>
 
         <div className="flex items-center gap-2 mb-4 text-slate-900">
-          <Award className="h-6 w-6 text-slate-700" />
-          <h2 className="text-xl font-bold font-['Plus_Jakarta_Sans',sans-serif]">
-            Psychometric Methodology & Norming
+          <Award className="h-6 w-6 text-slate-700" aria-hidden="true" />
+          <h2 className="text-xl font-bold">
+            Psychometric Methodology &amp; Norming
           </h2>
         </div>
 
@@ -59,7 +59,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
 
           <h3 className="text-base font-bold text-slate-900 pt-2">Construct Independence</h3>
           <p>
-            Non-verbal matrix reasoning tests are constructed to assess <em>fluid intelligence ($G_f$)</em>—the capacity to think logically and solve problems in novel situations, independent of acquired cultural knowledge, formal schooling, or linguistic proficiency.
+            Non-verbal matrix reasoning tests are constructed to assess <em>fluid intelligence (Gf)</em>: the capacity to think logically and solve problems in novel situations, independent of acquired cultural knowledge, formal schooling, or linguistic proficiency.
           </p>
 
           <div className="mt-6 flex justify-end">

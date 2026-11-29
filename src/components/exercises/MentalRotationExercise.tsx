@@ -105,6 +105,7 @@ export const MentalRotationExercise: React.FC<MentalRotationProps> = ({ onBack, 
         width={130}
         height={130}
         viewBox="0 0 100 100"
+        aria-hidden="true"
         className="transition-transform duration-200"
         style={{
           transform: `rotate(${rotation}deg) ${isMirrored ? 'scaleX(-1)' : ''}`,
@@ -188,37 +189,37 @@ export const MentalRotationExercise: React.FC<MentalRotationProps> = ({ onBack, 
   const gaugePercent = Math.min(100, Math.max(0, ((spatialIndex - 70) / (145 - 70)) * 100));
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-10 animate-fade-in">
+    <div className="mx-auto max-w-4xl px-4 sm:px-6 py-6 sm:py-10 animate-fade-in">
       {/* Top Header */}
-      <div className="flex items-center justify-between border-b border-slate-200 pb-5 mb-8">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 sm:pb-5 mb-6 sm:mb-8">
         <button
           onClick={onBack}
-          className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition shadow-2xs"
+          className="flex min-h-[38px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 sm:px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors shadow-2xs whitespace-nowrap"
         >
-          <ArrowLeft className="h-4 w-4" />
-          <span>Back to Exercises</span>
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <span>Back</span>
         </button>
 
-        <div className="flex items-center gap-6 text-sm font-semibold text-slate-800">
-          <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-1.5 font-mono">
-            <Clock className="h-4 w-4 text-slate-500" />
+        <div className="flex flex-wrap items-center gap-3 sm:gap-6 text-sm font-semibold text-slate-800">
+          <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 font-mono tabular-nums">
+            <Clock className="h-4 w-4 text-slate-500" aria-hidden="true" />
             <span>{timeLeft}s</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="text-slate-400 font-normal">Score:</span>
-            <span className="text-base font-bold">{score}</span>
+            <span className="text-base font-bold tabular-nums">{score}</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="text-slate-400 font-normal">Streak:</span>
-            <span className="text-base font-bold text-blue-600">{streak}🔥</span>
+            <span className="text-base font-bold text-blue-600 tabular-nums">{streak}</span>
           </div>
         </div>
       </div>
 
       {/* Main Exercise Card */}
-      <div className="rounded-3xl border border-slate-200 bg-white p-8 sm:p-12 shadow-2xs text-center flex flex-col items-center">
-        <div className="max-w-md w-full mb-6">
-          <h2 className="text-2xl font-extrabold text-slate-900 font-['Satoshi',sans-serif]">
+      <div className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-10 shadow-2xs text-center flex flex-col items-center">
+        <div className="max-w-md w-full mb-5 sm:mb-6">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">
             Mental Rotation Speed Challenge
           </h2>
           <p className="text-xs text-slate-500 mt-1">
@@ -229,21 +230,21 @@ export const MentalRotationExercise: React.FC<MentalRotationProps> = ({ onBack, 
         {isActive ? (
           <>
             {/* Shapes Side-by-Side Comparison */}
-            <div className="grid grid-cols-2 gap-6 my-6 max-w-lg w-full">
-              <div className="flex flex-col items-center rounded-2xl border border-slate-200 bg-slate-50/70 p-6 shadow-inner">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-6 my-4 sm:my-6 max-w-lg w-full">
+              <div className="flex flex-col items-center rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-6 shadow-inner">
+                <span className="text-xs font-semibold text-slate-500 mb-3 sm:mb-4">
                   Reference (Shape A)
                 </span>
-                <div className="h-36 flex items-center justify-center">
+                <div className="h-28 sm:h-36 flex items-center justify-center">
                   {renderShape(currentProblem.type, currentProblem.rotationA, false)}
                 </div>
               </div>
 
-              <div className="flex flex-col items-center rounded-2xl border border-slate-200 bg-slate-50/70 p-6 shadow-inner">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-4">
+              <div className="flex flex-col items-center rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-6 shadow-inner">
+                <span className="text-xs font-semibold text-slate-500 mb-3 sm:mb-4">
                   Comparison (Shape B)
                 </span>
-                <div className="h-36 flex items-center justify-center">
+                <div className="h-28 sm:h-36 flex items-center justify-center">
                   {renderShape(currentProblem.type, currentProblem.rotationB, !currentProblem.isSame)}
                 </div>
               </div>
@@ -281,13 +282,10 @@ export const MentalRotationExercise: React.FC<MentalRotationProps> = ({ onBack, 
           </>
         ) : (
           /* Detailed Psychometric Summary Screen */
-          <div className="mt-4 p-8 rounded-3xl border border-slate-200 bg-white max-w-xl w-full text-left shadow-2xs animate-fade-in">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+          <div className="mt-4 p-5 sm:p-8 rounded-3xl border border-slate-200 bg-white max-w-xl w-full text-left shadow-2xs animate-fade-in">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4 mb-6">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                  Sprint Diagnostic Report
-                </span>
-                <h3 className="text-xl font-extrabold text-slate-900 font-['Satoshi',sans-serif]">
+                <h3 className="text-xl font-extrabold text-slate-900">
                   Mental Rotation Analysis
                 </h3>
               </div>
@@ -299,53 +297,53 @@ export const MentalRotationExercise: React.FC<MentalRotationProps> = ({ onBack, 
             {/* 3 Core Metric Tiles */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-6">
               <div className="rounded-2xl border border-slate-100 bg-slate-50/80 p-4">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                <span className="text-xs font-semibold text-slate-500 block">
                   Spatial Processing
                 </span>
-                <span className="text-3xl font-extrabold text-slate-900 block mt-1">
+                <span className="text-3xl font-extrabold text-slate-900 block mt-1 tabular-nums">
                   SPI {spatialIndex}
                 </span>
-                <span className="text-[11px] text-slate-500 mt-1 block">
+                <span className="text-xs text-slate-500 mt-1 block">
                   Shepard-Metzler (SD 15)
                 </span>
               </div>
 
               <div className="rounded-2xl border border-slate-100 bg-slate-50/80 p-4">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                <span className="text-xs font-semibold text-slate-500 block">
                   Normative Percentile
                 </span>
-                <span className="text-3xl font-extrabold text-slate-900 block mt-1">
+                <span className="text-3xl font-extrabold text-slate-900 block mt-1 tabular-nums">
                   {percentile}%
                 </span>
-                <span className="text-[11px] text-slate-500 mt-1 block">
+                <span className="text-xs text-slate-500 mt-1 block">
                   Top {(100 - percentile).toFixed(1)}% of Adults
                 </span>
               </div>
 
               <div className="rounded-2xl border border-slate-100 bg-slate-50/80 p-4">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                <span className="text-xs font-semibold text-slate-500 block">
                   Decision Latency
                 </span>
-                <span className="text-3xl font-extrabold text-slate-900 block mt-1">
+                <span className="text-3xl font-extrabold text-slate-900 block mt-1 tabular-nums">
                   {latency}s
                 </span>
-                <span className="text-[11px] text-slate-500 mt-1 block">
+                <span className="text-xs text-slate-500 mt-1 block">
                   Throughput / Rotation
                 </span>
               </div>
             </div>
 
             {/* Population Distribution Gauge */}
-            <div className="rounded-2xl border border-slate-100 bg-slate-50/50 p-5 mb-6">
-              <div className="flex items-center justify-between text-xs text-slate-500 mb-2 font-medium">
+            <div className="rounded-2xl border border-slate-100 bg-slate-50/50 p-4 sm:p-5 mb-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 mb-2 font-medium">
                 <span>Shepard-Metzler Population Benchmark</span>
                 <span className="font-bold text-slate-900">Your Placement: SPI {spatialIndex}</span>
               </div>
 
               <div className="relative h-3 w-full rounded-full bg-slate-200 overflow-hidden">
                 <div
-                  className="h-full bg-slate-900 transition-all duration-500"
-                  style={{ width: `${gaugePercent}%` }}
+                  className="h-full w-full bg-slate-900 transition-transform duration-500 origin-left"
+                  style={{ transform: `scaleX(${gaugePercent / 100})` }}
                 />
               </div>
 

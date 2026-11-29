@@ -154,10 +154,10 @@ export const MatrixCellSvg: React.FC<MatrixSvgProps> = ({
   if (cell.isTarget) {
     return (
       <div
-        style={{ width: `${size}px`, height: `${size}px` }}
-        className={`flex items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 transition-all ${className}`}
+        style={{ maxWidth: `${size}px` }}
+        className={`flex w-full aspect-square items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 transition-colors ${className}`}
       >
-        <span className="text-2xl font-bold text-slate-400">
+        <span className="text-xl sm:text-2xl font-bold text-slate-400">
           ?
         </span>
       </div>
@@ -166,18 +166,17 @@ export const MatrixCellSvg: React.FC<MatrixSvgProps> = ({
 
   return (
     <div
-      style={{ width: `${size}px`, height: `${size}px` }}
-      className={`relative flex items-center justify-center rounded-xl border bg-white transition-all overflow-hidden ${
+      style={{ maxWidth: `${size}px` }}
+      className={`relative flex w-full aspect-square items-center justify-center rounded-xl border bg-white transition-colors overflow-hidden ${
         isSelected
           ? 'border-blue-600 bg-blue-50/30 ring-2 ring-blue-500/20 shadow-xs'
           : 'border-slate-200 hover:border-slate-300 shadow-2xs'
       } ${className}`}
     >
       <svg
-        width={size}
-        height={size}
         viewBox={`0 0 ${size} ${size}`}
-        className="overflow-visible"
+        aria-hidden="true"
+        className="w-full h-full overflow-visible"
       >
         {cell.elements.map((el, idx) => (
           <ShapeRenderer key={idx} element={el} parentSize={size} />

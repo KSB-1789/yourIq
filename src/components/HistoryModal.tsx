@@ -43,7 +43,7 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
               <Award className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold font-['Plus_Jakarta_Sans',sans-serif]">
+              <h2 className="text-lg font-bold">
                 Assessment History
               </h2>
               <p className="text-xs text-slate-500">
@@ -81,10 +81,10 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                 <div className="flex items-center gap-4">
                   {/* Score Pill */}
                   <div className="flex flex-col items-center justify-center rounded-xl bg-white border border-slate-200 p-2.5 min-w-[70px] shadow-2xs">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    <span className="text-xs font-semibold text-slate-400">
                       IQ
                     </span>
-                    <span className="text-2xl font-extrabold text-slate-900 leading-none">
+                    <span className="text-2xl font-extrabold text-slate-900 leading-none tabular-nums">
                       {item.iqScore}
                     </span>
                   </div>

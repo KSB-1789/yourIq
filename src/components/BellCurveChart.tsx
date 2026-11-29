@@ -76,7 +76,9 @@ export const BellCurveChart: React.FC<BellCurveChartProps> = ({ userIq, userPerc
       <div className="w-full overflow-x-auto">
         <svg
           viewBox={`0 0 ${width} ${height}`}
-          className="w-full h-auto min-w-[500px] overflow-visible"
+          role="img"
+          aria-label={`Normal distribution bell curve showing IQ ${userIq} at the ${userPercentile}th percentile`}
+          className="w-full h-auto min-w-[460px] overflow-visible"
         >
           <defs>
             <linearGradient id="userCurveGradLight" x1="0%" y1="0%" x2="0%" y2="100%">

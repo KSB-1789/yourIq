@@ -79,28 +79,25 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
         </div>
 
         {/* Certificate Document (Print Target) */}
-        <div className="certificate-sheet relative overflow-hidden rounded-xl border-4 border-double border-slate-300 bg-[#fafafa] p-8 sm:p-12 text-center shadow-inner">
+        <div className="certificate-sheet relative overflow-hidden rounded-xl border-4 border-double border-slate-300 bg-slate-50 p-5 sm:p-10 text-center shadow-inner">
           {/* Certificate Header */}
           <div className="flex flex-col items-center">
-            <span className="text-xs font-bold tracking-widest uppercase text-slate-500 mb-1">
-              Standardized Cognitive Evaluation
-            </span>
-            <h1 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-wide text-slate-900 font-['Satoshi',sans-serif]">
+            <h1 className="text-xl sm:text-3xl font-extrabold text-slate-900">
               Certificate of Performance
             </h1>
-            <p className="text-xs text-slate-500 mt-1 uppercase tracking-wider font-mono">
-              Wechsler Scale Norming (Mean 100, SD 15)
+            <p className="text-xs text-slate-500 mt-1">
+              Standardized Cognitive Evaluation · Wechsler Scale Norming (Mean 100, SD 15)
             </p>
           </div>
 
-          <div className="my-6 h-px w-24 mx-auto bg-slate-300" />
+          <div className="my-5 sm:my-6 h-px w-24 mx-auto bg-slate-300" />
 
           {/* Candidate Name */}
           <div className="my-4">
-            <p className="text-xs uppercase tracking-wider text-slate-500 font-medium">
+            <p className="text-xs text-slate-500 font-medium">
               This document certifies that
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+            <h2 className="text-xl sm:text-3xl font-bold text-slate-900 mt-1">
               {userName || 'Candidate'}
             </h2>
             <p className="text-xs text-slate-600 mt-3 max-w-lg mx-auto leading-relaxed">
@@ -109,33 +106,33 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
           </div>
 
           {/* Score Showcase */}
-          <div className="my-8 grid grid-cols-3 gap-3 max-w-lg mx-auto">
+          <div className="my-6 sm:my-8 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-lg mx-auto">
             <div className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+              <span className="text-xs font-semibold text-slate-500 block">
                 Standard IQ
               </span>
-              <span className="text-3xl font-extrabold text-slate-900 block mt-0.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 block mt-0.5 tabular-nums">
                 {result.iqScore}
               </span>
-              <span className="text-[10px] text-slate-500 block mt-0.5">
-                95% CI: [{result.confidenceInterval[0]} - {result.confidenceInterval[1]}]
+              <span className="text-xs text-slate-500 block mt-0.5 tabular-nums">
+                95% CI: [{result.confidenceInterval[0]} to {result.confidenceInterval[1]}]
               </span>
             </div>
 
             <div className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+              <span className="text-xs font-semibold text-slate-500 block">
                 Percentile
               </span>
-              <span className="text-3xl font-extrabold text-slate-900 block mt-0.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 block mt-0.5 tabular-nums">
                 {result.percentile}%
               </span>
-              <span className="text-[10px] text-slate-500 block mt-0.5">
+              <span className="text-xs text-slate-500 block mt-0.5">
                 Population Rank
               </span>
             </div>
 
             <div className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+              <span className="text-xs font-semibold text-slate-500 block">
                 Classification
               </span>
               <span className="text-sm font-bold text-slate-900 block mt-2">
@@ -145,7 +142,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
           </div>
 
           {/* Domain Breakdown Row */}
-          <div className="flex flex-wrap justify-center gap-2 max-w-lg mx-auto my-4 text-[11px]">
+          <div className="flex flex-wrap justify-center gap-2 max-w-lg mx-auto my-4 text-xs">
             {result.domainScores.map(d => (
               <span
                 key={d.domain}
@@ -157,25 +154,25 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
           </div>
 
           {/* Footer & Digital Seal */}
-          <div className="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between text-left text-xs text-slate-500">
+          <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-left text-xs text-slate-500">
             <div>
-              <div className="font-semibold text-slate-800 text-[11px]">
+              <div className="font-semibold text-slate-800 text-xs">
                 ID: {result.assessmentId}
               </div>
-              <p className="text-[10px] text-slate-500 font-mono mt-0.5">
-                Date: {result.timestamp} • Hash: {result.verifiedHash}
+              <p className="text-xs text-slate-500 font-mono mt-0.5">
+                Date: {result.timestamp} | Hash: {result.verifiedHash}
               </p>
             </div>
 
-            <div className="mt-3 sm:mt-0 flex items-center gap-2">
+            <div className="flex items-center gap-2">
               <div className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white shadow-2xs">
-                <Award className="h-5 w-5 text-slate-700" />
+                <Award className="h-5 w-5 text-slate-700" aria-hidden="true" />
               </div>
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-900 block">
+                <span className="text-xs font-bold text-slate-900 block">
                   Official Record
                 </span>
-                <span className="text-[9px] text-slate-500 block">Wechsler Scale Normed</span>
+                <span className="text-xs text-slate-500 block">Wechsler Scale Normed</span>
               </div>
             </div>
           </div>

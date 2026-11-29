@@ -240,7 +240,7 @@ export function App() {
     : null;
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 font-['Satoshi',system-ui,sans-serif] antialiased">
+    <div className="flex min-h-screen flex-col antialiased">
       {/* Navigation Header */}
       <Header
         currentTab={currentTab}
@@ -341,54 +341,51 @@ export function App() {
       </main>
 
       {/* Clean, Expansive Footer */}
-      <footer className="no-print mt-auto border-t border-slate-200 bg-white py-10 text-xs text-slate-500">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 sm:px-10 lg:px-16 text-center sm:flex-row sm:text-left">
-          <div>
-            <div className="font-bold text-slate-800 text-sm">
-              Standardized Cognitive Assessment & Training Suite
+      <footer className="no-print mt-auto border-t border-slate-200 bg-white py-8 sm:py-10 text-xs text-slate-500">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-4 sm:px-8 lg:px-12 text-center sm:flex-row sm:text-left">
+          <div className="max-w-xl">
+            <div className="font-bold text-slate-900 text-sm">
+              Standardized Cognitive Assessment &amp; Training Suite
             </div>
-            <p className="mt-1 text-slate-400">
+            <p className="mt-1 text-slate-500 leading-relaxed">
               Calibrated on Wechsler distribution norming (Mean 100, SD 15). Includes working memory, spatial reasoning, and pattern logic exercises.
             </p>
           </div>
 
-          <div className="flex items-center gap-4 text-slate-500 font-medium">
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-slate-600 font-medium">
             <button
               onClick={() => {
                 setCurrentTab('assessment');
                 setScreen('welcome');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="hover:text-slate-800 transition"
+              className="whitespace-nowrap hover:text-slate-900 transition-colors"
             >
               Assessment
             </button>
-            <span>•</span>
             <button
               onClick={() => {
                 setCurrentTab('exercises');
                 setActiveExercise(null);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="hover:text-slate-800 transition"
+              className="whitespace-nowrap hover:text-slate-900 transition-colors"
             >
               Training Gym
             </button>
-            <span>•</span>
             <button
               onClick={() => setIsHistoryOpen(true)}
-              className="hover:text-slate-800 transition"
+              className="whitespace-nowrap hover:text-slate-900 transition-colors"
             >
               History ({historyList.length})
             </button>
-            <span>•</span>
             <button
               onClick={() => setIsAboutOpen(true)}
-              className="hover:text-slate-800 transition"
+              className="whitespace-nowrap hover:text-slate-900 transition-colors"
             >
               Methodology
             </button>
-          </div>
+          </nav>
         </div>
       </footer>
 
