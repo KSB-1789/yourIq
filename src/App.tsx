@@ -5,6 +5,7 @@ import { TestScreen } from './components/TestScreen';
 import { ResultsScreen } from './components/ResultsScreen';
 import { AboutModal } from './components/AboutModal';
 import { HistoryModal } from './components/HistoryModal';
+import { ConfirmModal } from './components/ConfirmModal';
 import { ExerciseHub } from './components/exercises/ExerciseHub';
 import { SpatialMemoryExercise } from './components/exercises/SpatialMemoryExercise';
 import { SequenceRecallExercise } from './components/exercises/SequenceRecallExercise';
@@ -54,6 +55,7 @@ export function App() {
   const [testResult, setTestResult] = useState<TestResult | null>(null);
   const [isAboutOpen, setIsAboutOpen] = useState(false);
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+  const [isDiscardModalOpen, setIsDiscardModalOpen] = useState(false);
   const [historyList, setHistoryList] = useState<TestResult[]>(() => getHistory());
   const [memoryBattery, setMemoryBattery] = useState<TripleMemoryBattery>(() => {
     return activeSession ? activeSession.memoryBattery : generateTripleMemoryBattery();
@@ -132,12 +134,15 @@ export function App() {
 
   // Discard in-progress assessment
   const handleDiscardActiveAssessment = () => {
-    if (window.confirm('Discard your in-progress assessment? Your recorded answers and timer will be cleared.')) {
-      clearActiveSession();
-      setActiveSession(null);
-      setResponses({});
-      setActiveQuestions([]);
-    }
+    setIsDiscardModalOpen(true);
+  };
+
+  const confirmDiscardActiveAssessment = () => {
+    clearActiveSession();
+    setActiveSession(null);
+    setResponses({});
+    setActiveQuestions([]);
+    setIsDiscardModalOpen(false);
   };
 
   // Record an answer and immediately persist to storage
@@ -400,6 +405,18 @@ export function App() {
         onSelectResult={handleSelectHistoryResult}
         onDeleteResult={handleDeleteHistory}
         onClearAll={handleClearHistory}
+      />
+
+      {/* Discard Active Assessment Confirmation Modal */}
+      <ConfirmModal
+        isOpen={isDiscardModalOpen}
+        title="Discard In-Progress Assessment?"
+        description="Your recorded answers, memory checkpoints, and elapsed timer will be permanently cleared."
+        confirmLabel="Discard Assessment"
+        cancelLabel="Keep Assessment"
+        destructive
+        onConfirm={confirmDiscardActiveAssessment}
+        onCancel={() => setIsDiscardModalOpen(false)}
       />
     </div>
   );
