@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Local server environment and publik data (never commit)
+.env
+.publik-data
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
